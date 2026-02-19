@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+/* ─── Custom Design Tokens ──────────────────────────────────── */
+@theme {
+  --color-forest:       #0b3b2c;
+  --color-forest-dark:  #072219;
+  --color-forest-light: #155c43;
+  --color-gold:         #c9a84c;
+  --color-gold-light:   #e0c070;
+  --color-cream:        #fafaf8;
+
+  --font-heading: var(--font-oswald), "Oswald", sans-serif;
+  --font-body:    var(--font-inter),  "Inter",  sans-serif;
+}
+
+/* ─── Base ───────────────────────────────────────────────────── */
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background-color: #ffffff;
+  color: #1a1a1a;
+  -webkit-font-smoothing: antialiased;
+  /* Prevent horizontal overflow on mobile */
+  overflow-x: hidden;
+}
+
+/* ─── Safe-area support (iPhone notch / Dynamic Island) ──────── */
+.safe-top    { padding-top:    env(safe-area-inset-top, 0px); }
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
+
+/* Fixed header on mobile: shift below system status bar on notched iPhones */
+@supports (padding-top: env(safe-area-inset-top)) {
+  header[data-mobile-nav] {
+    padding-top: env(safe-area-inset-top);
+  }
+}
+
+/* ─── Topographic map background ────────────────────────────── */
+.topo-bg {
+  background-color: #f5f5f0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cellipse cx='100' cy='100' rx='90' ry='55' fill='none' stroke='%23cdd1c6' stroke-width='0.6'/%3E%3Cellipse cx='100' cy='100' rx='72' ry='42' fill='none' stroke='%23cdd1c6' stroke-width='0.6'/%3E%3Cellipse cx='100' cy='100' rx='54' ry='30' fill='none' stroke='%23cdd1c6' stroke-width='0.6'/%3E%3Cellipse cx='100' cy='100' rx='36' ry='18' fill='none' stroke='%23cdd1c6' stroke-width='0.6'/%3E%3Cellipse cx='100' cy='100' rx='18' ry='8' fill='none' stroke='%23cdd1c6' stroke-width='0.6'/%3E%3Cellipse cx='10' cy='10' rx='55' ry='34' fill='none' stroke='%23cdd1c6' stroke-width='0.6'/%3E%3Cellipse cx='190' cy='190' rx='55' ry='34' fill='none' stroke='%23cdd1c6' stroke-width='0.6'/%3E%3Cellipse cx='10' cy='185' rx='45' ry='28' fill='none' stroke='%23cdd1c6' stroke-width='0.6'/%3E%3Cellipse cx='190' cy='10' rx='45' ry='28' fill='none' stroke='%23cdd1c6' stroke-width='0.6'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+/* ─── Fade-in animation ──────────────────────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up { animation: fadeInUp 0.8s ease-out forwards; }
+.delay-200 { animation-delay: 0.2s; opacity: 0; }
+.delay-400 { animation-delay: 0.4s; opacity: 0; }
+.delay-600 { animation-delay: 0.6s; opacity: 0; }
