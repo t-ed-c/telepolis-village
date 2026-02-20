@@ -11,8 +11,20 @@ function contactHref(item) {
 }
 
 const footerLinks = {
-  "Explore": ["Home", "Accommodations", "Dining", "Events", "Nature Trips"],
-  "Company": ["About Us", "Blog", "Testimonials", "FAQ", "Privacy Policy"],
+  "Explore": [
+    { label: "Home",          href: "#hero" },
+    { label: "Accommodations",href: "#services" },
+    { label: "Dining",        href: "#services" },
+    { label: "Events",        href: "#events" },
+    { label: "Nature Trips",  href: "#services" },
+  ],
+  "Company": [
+    { label: "About Us",      href: "#welcome" },
+    { label: "Blog",          href: "#contact" },
+    { label: "Testimonials",  href: "#testimonials" },
+    { label: "FAQ",           href: "#contact" },
+    { label: "Privacy Policy",href: "#" },
+  ],
   "Contact": [
     "Konoin, Bomet County, Kenya",
     "hello@telepolisvillage.co.ke",
@@ -58,17 +70,18 @@ export default function Footer() {
               <ul className="space-y-2">
               {items.map((item) => {
                     const isContact = heading === "Contact";
-                    const href = isContact ? contactHref(item) : "#";
+                    const label = isContact ? item : item.label;
+                    const href  = isContact ? contactHref(item) : item.href;
                     const external = href.startsWith("http");
                     return (
-                      <li key={item}>
+                      <li key={label}>
                         <a
                           href={href}
                           target={external ? "_blank" : undefined}
                           rel={external ? "noopener noreferrer" : undefined}
                           className="text-xs text-white/50 hover:text-gold transition-colors duration-200 leading-relaxed block"
                         >
-                          {item}
+                          {label}
                         </a>
                       </li>
                     );
